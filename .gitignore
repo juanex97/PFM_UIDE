@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.parcial
+# Datos intermedios: se generan con python -m src.preparar
+data/interim/
+data/interim_*/
+# Microdatos del Censo 2022: licencia del INEC, no se redistribuyen
+data/external/**
+!data/external/censo2022/
+!data/external/censo2022/SHA256.txt
+# Salidas que se regeneran localmente
+reports/modelo/
+reports/tesis/
+EDA_ampliado/EDA/docs/
+reports/inventario_archivos.csv

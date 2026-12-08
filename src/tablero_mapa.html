@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuitos de Quito por nivel de riesgo</title>
+<!-- Plantilla de src/tablero.py (D7.5c): los datos se insertan en lugar del marcador DATOS.
+     Servidores externos permitidos: cdnjs.cloudflare.com (Leaflet) y tile.openstreetmap.org (mapa). -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+html, body, #mapa { margin: 0; height: 100%; }
+body { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.leyenda { background: #fff; padding: 8px 10px; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.leyenda div { display: flex; align-items: center; gap: 6px; }
+.leyenda i { width: 14px; height: 14px; display: inline-block; border: 1px solid #555; }
+</style>
+</head>
+<body>
+<div id="mapa" role="region" aria-label="Mapa de los circuitos de Quito por nivel de riesgo"></div>
+<script>
+const D = /*DATOS*/;
+const mapa = L.map("mapa", { zoomSnap: 0.5 }).setView([-0.2, -78.5], 10);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  { maxZoom: 19, attribution: D.atribucion }).addTo(mapa);
+const capa = L.geoJSON(D.geo, {
+  style: f => ({ color: "#333", weight: 1, fillOpacity: 0.65,
+                 fillColor: D.colores[f.properties.categoria] || "#cccccc" }),
+  onEachFeature: (f, l) => l.bindTooltip(
+    `${f.properties.nombre} (${f.properties.codigo}) · ${f.properties.categoria}`, { sticky: true })
+}).addTo(mapa);
+mapa.fitBounds(capa.getBounds());
+const leyenda = L.control({ position: "bottomright" });
+leyenda.onAdd = () => {
+  const div = L.DomUtil.create("div", "leyenda");
+  div.innerHTML = Object.entries(D.colores)
+    .map(([k, c]) => `<div><i style="background:${c}"></i>${k}</div>`).join("");
+  return div;
+};
+leyenda.addTo(mapa);
+</script>
+</body>
+</html>

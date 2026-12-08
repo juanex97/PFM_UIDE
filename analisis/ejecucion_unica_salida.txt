@@ -1,0 +1,26 @@
+21:04:26  INFO      detenidos: 1.650 filas sin subcircuito válido {'0': 1650}
+21:04:27  INFO      desaparecidas: código asignado por nombre en el 100.0 % de las filas
+21:04:27  INFO      armas: 540 filas sin subcircuito válido {'0': 535, <NA>: 5}
+{
+  "fecha": "2026-12-07T21:20:36",
+  "modelo_elegido": "poisson",
+  "protocolo": "C:\\Users\\Juanex\\OneDrive - Universidad Internacional del Ecuador\\Archivos de HARO USHIÑA KEVIN - Proyecto de titulación\\04_Codigo\\reports\\protocolo_v4\\protocolo_v4.json",
+  "ventanas": {
+    "2023-2026": 42,
+    "2025-2026": 18,
+    "prueba_2026": 6
+  },
+  "archivos": [
+    "captura_por_grupo.csv",
+    "coeficientes.csv",
+    "contraste.csv",
+    "curva_cobertura.csv",
+    "curva_tablero.csv",
+    "errores_por_grupo.csv",
+    "importancias_lgbm.csv",
+    "mensual.csv",
+    "metricas.csv",
+    "prioridad_2026-09_11.csv",
+    "sensibilidad.csv"
+  ]
+}

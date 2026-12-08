@@ -1,0 +1,17 @@
+Perfil 2017-2019 · 92 circuitos · k = 4 · 200 réplicas · semilla 2026
+Tamaño de los grupos originales: {1: 27, 2: 25, 3: 21, 4: 19}
+
+[A] Remuestreo con reemplazo + Jaccard por grupo (Hennig, 2007)
+       circuitos  jaccard_medio  jaccard_mediana    p10  recuperado_%  disuelto_%  >=0,75_%
+grupo                                                                                      
+1             27          0.945            1.000  0.856         100.0         0.0      94.0
+2             25          0.919            0.941  0.782         100.0         0.0      93.5
+3             21          0.779            0.812  0.555          91.0         9.0      64.0
+4             19          0.826            0.833  0.667          98.0         2.0      74.0
+
+[B] Submuestras sin reemplazo de 74 circuitos (80%) + ARI (Hubert y Arabie, 1985)
+ARI medio 0.920 · mediana 0.928 · percentiles 5-95: 0.810 a 1.000 · ARI = 1 en el 20.0 % de las submuestras
+
+[Control] 50 semillas distintas con los 92 circuitos
+ARI mínimo 1.000 · ARI = 1 en 50 de 50
+

@@ -1,0 +1,35 @@
+Contraste de predictores en el entrenamiento: objetivo de enero de 2020 a octubre de 2024
+(ventanas que terminan a más tardar en 2024-12). Sin 2025 ni 2026.
+58 ventanas · 5336 filas · 32.8 % con homicidio
+
+[1] Media de cada predictor
+                     media si hubo homicidio  media si no hubo
+h_1                                    0.319             0.120
+h_2_3                                  0.610             0.247
+h_4_12                                 2.544             1.042
+h_13_36                                5.074             2.317
+meses_sin_homicidio                    5.931            14.773
+vec_h_3                                0.696             0.508
+vec_h_12                               2.653             1.915
+vec_h_36                               6.697             4.906
+des_3                                  6.727             3.356
+des_12                                27.472            14.035
+cen_log_poblacion                     10.418             9.641
+cen_log_densidad                       8.138             6.734
+cen_no_propia                          0.463             0.410
+cen_desocupadas                        0.139             0.119
+cen_hombres_15_29                      0.126             0.122
+cen_desventaja                        -0.225             0.110
+quito_h_1                             17.941            16.566
+quito_h_12                           199.580           188.121
+mes_sen                               -0.008             0.017
+mes_cos                               -0.030            -0.033
+
+[2] Grupos de segmentación
+         circuitos  filas  % con homicidio
+cluster                                   
+1               27   1566              9.9
+2               25   1450             32.8
+3               21   1218             35.1
+4               19   1102             62.7
+

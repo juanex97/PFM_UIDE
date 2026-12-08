@@ -1,0 +1,17 @@
+SITUACIÓN ACTUAL DE LAS PERSONAS DESAPARECIDAS · apartado 1.2.2 (Tesis v4)
+Copia de datos del 11/10/2026. Solo registros; ningún modelo; sin conteos por circuito.
+Archivos: desaparecidas__mdi_personasdesaparecidas_pm_2017_2025.parquet, desaparecidas__mdi_personasdesaparecidas_pm_2026_enero_agosto.parquet
+
+Quito, ene. 2020 a ago. 2026 (período de la v4): n = 10.741 · ENCONTRADO 10.129 (94.3 %) · FALLECIDO 372 (3.5 %) · DESAPARECIDO 240 (2.2 %)
+Quito, ene. 2023 a ago. 2026 (período del anteproyecto): n = 6.064 · ENCONTRADO 5.666 (93.4 %) · FALLECIDO 229 (3.8 %) · DESAPARECIDO 169 (2.8 %)
+País, ene. 2020 a ago. 2026: n = 50.245 · ENCONTRADO 44.854 (89.3 %) · DESAPARECIDO 3.060 (6.1 %) · FALLECIDO 2.331 (4.6 %)
+
+Quito por año de la denuncia (n y % con la persona encontrada):
+   2020: n = 1.412 · encontrada 95.3 %
+   2021: n = 1.584 · encontrada 96.0 %
+   2022: n = 1.681 · encontrada 94.9 %
+   2023: n = 1.822 · encontrada 94.8 %
+   2024: n = 1.592 · encontrada 94.3 %
+   2025: n = 1.587 · encontrada 93.3 %
+   2026: n = 1.063 · encontrada 89.9 %
+Nota: la situación es la registrada a la fecha de la copia; los casos recientes tienen menos tiempo para resolverse.

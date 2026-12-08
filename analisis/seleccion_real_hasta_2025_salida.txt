@@ -1,0 +1,26 @@
+Selección real solo hasta 2025 (tarea 7, paso 1; apartado 3.1.6 de la Tesis v4).
+Ventanas que terminan a más tardar en 2025-12; el mayor fin de ventana usado es 2025-12.
+
+[1] Hiperparámetros elegidos (validación 2025, captura@9 y PR-AUC)
+      modelo                                                                                              hiperparametros  captura_val  pr_auc_val
+       logit                                                                      {'C': 0.01, 'class_weight': 'balanced'}     0.316852    0.672245
+     poisson                                                                                              {'alpha': 0.01}     0.327239    0.659022
+poisson_tasa                                                                                             {'alpha': 0.001}     0.315222    0.653407
+        lgbm {'n_estimators': 200, 'learning_rate': 0.03, 'num_leaves': 7, 'min_child_samples': 60, 'class_weight': None}     0.289502    0.659606
+         mlp                                                                             {'capas': (16,), 'alpha': 0.001}     0.246866    0.602948
+         bym                                                                                     {'tau': 0.3, 'rho': 0.5}     0.320623    0.686209
+
+[2] Origen móvil 2023-01 a 2025-10 (captura media)
+      modelo  captura_movil  ventanas
+       logit       0.264473        34
+     poisson       0.288619        34
+poisson_tasa       0.279424        34
+        lgbm       0.261064        34
+         mlp       0.207893        34
+         bym       0.275229        34
+
+Modelo elegido: poisson
+
+[3] Diferencias con la Tabla 12 de la v4
+Ninguna: todo coincide.
+

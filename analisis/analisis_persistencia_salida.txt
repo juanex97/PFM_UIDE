@@ -1,0 +1,74 @@
+panel: 92 circuitos x 144 meses (2014-01 a 2025-12)
+
+[1] CONCENTRACIÓN POR TRIENIO
+trienio    homicidios  circuitos_sin  %sin  %en_9_primeros  %en_18_primeros
+2014-2016         381             20  21.7            33.6             55.1
+2017-2019         370             18  19.6            33.0             52.7
+2020-2022         490             14  15.2            31.0             51.2
+2023-2025         814              9   9.8            33.8             53.6
+
+[2] ESTABILIDAD DEL ORDEN ENTRE PERÍODOS (observado frente a 'sin cambio real')
+par                     spearman  sin_cambio[p5-p95]  top9_comunes  sin_cambio[p5-p95]  top18
+2014-2016 -> 2017-2019      0.67  0.75 [0.68-0.82]             5  4.9 [3-7]     10
+2017-2019 -> 2020-2022      0.72  0.77 [0.70-0.83]             6  5.1 [3-7]     12
+2020-2022 -> 2023-2025      0.82  0.83 [0.78-0.88]             4  5.8 [4-7]     12
+2020 -> 2021                0.66  0.55 [0.42-0.66]             4  3.7 [2-6]      9
+2021 -> 2022                0.59  0.58 [0.46-0.69]             4  4.0 [2-6]      8
+2022 -> 2023                0.69  0.68 [0.58-0.76]             3  4.5 [3-6]      9
+2023 -> 2024                0.59  0.71 [0.62-0.78]             4  4.9 [3-7]      8
+2024 -> 2025                0.48  0.68 [0.58-0.76]             4  5.3 [4-7]     14
+
+[3] CIRCUITOS QUE CAMBIARON SU PESO: 2020-2022 -> 2023-2025
+circuitos con p<0,05: 4 de 92; esperables solo por azar con 92 pruebas: hasta 4.6
+circuito  nombre                          2020-22  2023-25  p
+17D03C10  SAN ANTONIO BAJO                     10       <3  0.0016
+17D05C07  DAMMER                               22       15  0.0098
+17D03C06  COLINAS DEL NORTE                    <3       13  0.0236
+17D07C05  TURUBAMBA                            15       48  0.0264
+
+9 primeros 2023-2025 (homicidios 2020-22 | 2023-25 | puesto antes):
+17D07C05  TURUBAMBA                         15 |   48 |   6
+17D03C05  LA ROLDÓS                         12 |   35 |   9
+17D07C02  GUAMANÍ                           16 |   34 |   4
+17D06C06  SOLANDA                            9 |   31 |  20
+17D07C04  QUITUMBE                          12 |   29 |   9
+17D03C17  CARCELÉN                          10 |   26 |  17
+17D04C08  ITCHIMBIA                          8 |   26 |  25
+17D05C11  COCHAPAMBA                        13 |   23 |   8
+17D06C01  CHILIBULO                          9 |   23 |  20
+
+[4] ¿UN HOMICIDIO RECIENTE ANUNCIA OTRO? (circuito-mes, 2023-2025)
+observado:  tras mes CON homicidio 31.3% | tras mes SIN 14.5% | razón 2.15
+meses barajados dentro de cada circuito: 28.6% | 15.3% | razón 1.88 [p2,5=1.64; p97,5=2.14]
+proporción de barajados con razón >= observada: 0.017
+
+[5] VALIDACIÓN 2025: REGLAS DE HISTORIAL CON DISTINTA VENTANA (métrica de la tesis)
+circuitos-mes con homicidio: 194
+ventana  aciertos(desempate_codigo)  tasa%  aciertos_esperados(azar)  %homicidios  circuitos_distintos_en_lista  cambios_por_mes  meses_con_empate
+    1 m                          33   17.0                      35.5         19.2                            51              7.5                11
+    3 m                          37   19.1                      39.4         22.4                            33              3.6                10
+    6 m                          45   23.2                      44.5         25.8                            20              2.4                 9
+   12 m                          46   23.7                      47.8         28.3                            18              1.5                 6
+   24 m                          48   24.7                      47.7         26.6                            12              0.5                 5
+   36 m                          48   24.7                      47.5         26.8                            12              0.8                 6
+   60 m                          48   24.7                      47.5         28.4                            11              0.3                 4
+
+[6] REFERENCIAS PARA 2025 (aciertos y tasa)
+al azar: 9.8%
+mejor lista fija mirando 2025 (inalcanzable): 59 -> 30.4%
+oráculo mensual (inalcanzable): 108 -> 55.7%
+
+[7] SIMULACIÓN: SI LAS TASAS DE CADA CIRCUITO FUERAN FIJAS
+persistencia 36 m              media  26.4%  [p5=22.4; p95=30.3]
+conociendo las tasas reales    media  27.2%  [p5=23.4; p95=31.1]
+diferencia                     media   0.8%  [p5=-1.8; p95=3.3]
+
+[8] VENTAJA MÍNIMA Y POTENCIA (n = 122)
+discrepantes 10: 9 contra 1 -> 6.6 pp
+discrepantes 20: 15 contra 5 -> 8.2 pp
+discrepantes 30: 20 contra 10 -> 8.2 pp
+discrepantes 40: 26 contra 14 -> 9.8 pp
+discrepantes 50: 32 contra 18 -> 11.5 pp
+ventaja real 2 pp: potencia con discrepantes 10/20/30 % = 11% / 9% / 8%
+ventaja real 4 pp: potencia con discrepantes 10/20/30 % = 30% / 20% / 16%
+ventaja real 8 pp: potencia con discrepantes 10/20/30 % = 87% / 57% / 43%

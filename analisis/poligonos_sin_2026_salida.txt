@@ -1,0 +1,43 @@
+Polígonos sin 2026 (corte 2025-12-31); copia de datos 2026-10-11
+Sin modelos ni resultados de 2026; solo cifras agregadas.
+Ubicaciones con coordenadas válidas: 90598; sin fecha válida: 0; posteriores al corte: 8022
+Ubicaciones distintas tras la depuración: 59915 con todas; 54931 hasta el corte (8.3 % menos)
+Subcircuitos sin trazar: 0 con todas; 0 hasta el corte []
+
+== Control: reconstrucción con todas las ubicaciones frente a los polígonos en uso ==
+Circuitos: 92 en uso; 92 en esta versión
+Área que cambia de circuito: mediana 0.00 %, máximo 0.00 %, circuitos por encima del 5 %: 0
+Pares de vecinos: 254 en uso; 254 se mantienen, 0 aparecen, 0 desaparecen; circuitos con vecinos distintos: 0
+Población asignada: mayor diferencia relativa 0.00 %, mediana 0.00 %
+Indicadores del censo (mayor diferencia absoluta; Spearman):
+  cen_log_poblacion        0.0000; 1.0000
+  cen_log_densidad         0.0000; 1.0000
+  cen_nbi                  0.0000; 1.0000
+  cen_escolaridad          0.0000; 1.0000
+  cen_ninis                0.0000; 1.0000
+  cen_hombres_15_29        0.0000; 1.0000
+  cen_hacinamiento         0.0000; 1.0000
+  cen_desempleo            0.0000; 1.0000
+  cen_no_propia            0.0000; 1.0000
+  cen_deficit_servicios    0.0000; 1.0000
+  cen_desocupadas          0.0000; 1.0000
+  cen_migracion            0.0000; 1.0000
+
+== Sin 2026: reconstrucción hasta el corte frente a los polígonos en uso ==
+Circuitos: 92 en uso; 92 en esta versión
+Área que cambia de circuito: mediana 0.78 %, máximo 12.54 %, circuitos por encima del 5 %: 4
+Pares de vecinos: 254 en uso; 250 se mantienen, 0 aparecen, 4 desaparecen; circuitos con vecinos distintos: 8
+Población asignada: mayor diferencia relativa 2.86 %, mediana 0.29 %
+Indicadores del censo (mayor diferencia absoluta; Spearman):
+  cen_log_poblacion        0.0282; 0.9998
+  cen_log_densidad         0.1499; 0.9992
+  cen_nbi                  0.0030; 0.9998
+  cen_escolaridad          0.0488; 0.9999
+  cen_ninis                0.0018; 0.9998
+  cen_hombres_15_29        0.0007; 0.9997
+  cen_hacinamiento         0.0014; 0.9996
+  cen_desempleo            0.0014; 0.9998
+  cen_no_propia            0.0043; 0.9999
+  cen_deficit_servicios    0.0036; 0.9999
+  cen_desocupadas          0.0014; 0.9998
+  cen_migracion            0.0015; 0.9993

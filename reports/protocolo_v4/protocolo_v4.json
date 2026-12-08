@@ -1,0 +1,264 @@
+{
+  "fecha": "2026-12-07T18:25:06",
+  "version": "Tesis v4",
+  "modelo_elegido": "poisson",
+  "hiperparametros": {
+    "logit": {
+      "C": 0.01,
+      "class_weight": "balanced"
+    },
+    "poisson": {
+      "alpha": 0.01
+    },
+    "poisson_tasa": {
+      "alpha": 0.001
+    },
+    "lgbm": {
+      "n_estimators": 200,
+      "learning_rate": 0.03,
+      "num_leaves": 7,
+      "min_child_samples": 60,
+      "class_weight": null
+    },
+    "mlp": {
+      "capas": [
+        16
+      ],
+      "alpha": 0.001
+    },
+    "bym": {
+      "tau": 0.3,
+      "rho": 0.5
+    }
+  },
+  "modelos": {
+    "logit": {
+      "tipo": "logit",
+      "variables": [
+        "h_1",
+        "h_2_3",
+        "h_4_12",
+        "h_13_36",
+        "meses_sin_homicidio",
+        "vec_h_3",
+        "vec_h_12",
+        "vec_h_36",
+        "des_3",
+        "des_12",
+        "cen_log_poblacion",
+        "cen_log_densidad",
+        "cen_no_propia",
+        "cen_desocupadas",
+        "cen_hombres_15_29",
+        "cen_desventaja",
+        "quito_h_1",
+        "quito_h_12",
+        "mes_sen",
+        "mes_cos",
+        "cluster"
+      ]
+    },
+    "poisson": {
+      "tipo": "poisson",
+      "variables": [
+        "h_1",
+        "h_2_3",
+        "h_4_12",
+        "h_13_36",
+        "meses_sin_homicidio",
+        "vec_h_3",
+        "vec_h_12",
+        "vec_h_36",
+        "des_3",
+        "des_12",
+        "cen_log_poblacion",
+        "cen_log_densidad",
+        "cen_no_propia",
+        "cen_desocupadas",
+        "cen_hombres_15_29",
+        "cen_desventaja",
+        "quito_h_1",
+        "quito_h_12",
+        "mes_sen",
+        "mes_cos",
+        "cluster"
+      ]
+    },
+    "poisson_tasa": {
+      "tipo": "poisson_tasa",
+      "variables": [
+        "h_1",
+        "h_2_3",
+        "h_4_12",
+        "h_13_36",
+        "meses_sin_homicidio",
+        "vec_h_3",
+        "vec_h_12",
+        "vec_h_36",
+        "des_3",
+        "des_12",
+        "cen_log_densidad",
+        "cen_no_propia",
+        "cen_desocupadas",
+        "cen_hombres_15_29",
+        "cen_desventaja",
+        "quito_h_1",
+        "quito_h_12",
+        "mes_sen",
+        "mes_cos",
+        "cluster"
+      ]
+    },
+    "lgbm": {
+      "tipo": "lgbm",
+      "variables": [
+        "h_1",
+        "h_2_3",
+        "h_4_12",
+        "h_13_36",
+        "meses_sin_homicidio",
+        "vec_h_3",
+        "vec_h_12",
+        "vec_h_36",
+        "des_3",
+        "des_12",
+        "cen_log_poblacion",
+        "cen_log_densidad",
+        "cen_no_propia",
+        "cen_desocupadas",
+        "cen_hombres_15_29",
+        "cen_desventaja",
+        "quito_h_1",
+        "quito_h_12",
+        "mes_sen",
+        "mes_cos",
+        "cluster"
+      ]
+    },
+    "mlp": {
+      "tipo": "mlp",
+      "variables": [
+        "h_1",
+        "h_2_3",
+        "h_4_12",
+        "h_13_36",
+        "meses_sin_homicidio",
+        "vec_h_3",
+        "vec_h_12",
+        "vec_h_36",
+        "des_3",
+        "des_12",
+        "cen_log_poblacion",
+        "cen_log_densidad",
+        "cen_no_propia",
+        "cen_desocupadas",
+        "cen_hombres_15_29",
+        "cen_desventaja",
+        "quito_h_1",
+        "quito_h_12",
+        "mes_sen",
+        "mes_cos",
+        "cluster"
+      ]
+    },
+    "bym": {
+      "tipo": "bym",
+      "variables": [
+        "h_1",
+        "h_2_3",
+        "h_4_12",
+        "h_13_36",
+        "meses_sin_homicidio",
+        "vec_h_3",
+        "vec_h_12",
+        "vec_h_36",
+        "des_3",
+        "des_12",
+        "cen_log_densidad",
+        "cen_no_propia",
+        "cen_desocupadas",
+        "cen_hombres_15_29",
+        "cen_desventaja",
+        "quito_h_1",
+        "quito_h_12",
+        "mes_sen",
+        "mes_cos"
+      ]
+    }
+  },
+  "horizonte_meses": 3,
+  "entrenamiento_desde": "2020-01",
+  "cortes": {
+    "2023-2026": "origen móvil, 42 ventanas (objetivo de 2023-01 a 2026-06); cada una con un modelo entrenado solo con ventanas que terminan antes de ella",
+    "2025-2026": "el mismo origen móvil restringido a 2025 y 2026, 18 ventanas",
+    "prueba_2026": "6 ventanas (objetivo de 2026-01 a 2026-06), con el modelo reentrenado una vez con las ventanas que terminan antes de 2026"
+  },
+  "metricas": {
+    "principal": "captura@9 (k = int(0,10 × 92) = 9); empates en el último puesto repartidos por igual",
+    "secundarias": [
+      "precisión@9",
+      "PAI",
+      "PR-AUC",
+      "ROC-AUC",
+      "Brier"
+    ]
+  },
+  "lineas_base": [
+    "base_azar",
+    "base_mes",
+    "base_12m",
+    "base_36m"
+  ],
+  "referencias": [
+    "oraculo",
+    "lista_fija_ideal"
+  ],
+  "contraste": {
+    "modelo": "poisson",
+    "base": "base_36m",
+    "diferencia": "captura@9 pareada por ventana",
+    "bootstrap": {
+      "tipo": "bloques móviles",
+      "bloque": 3,
+      "repeticiones": 10000,
+      "semilla": 0,
+      "intervalo": "percentiles 2,5 y 97,5"
+    },
+    "valor_p": "no se calcula"
+  },
+  "reentrenamientos": {
+    "prueba_2026": "una vez, con las ventanas que terminan antes de 2026",
+    "priorizacion": "con todas las ventanas disponibles, hasta junio-agosto de 2026; ordena los 92 circuitos para septiembre a noviembre de 2026"
+  },
+  "analisis_4_8": {
+    "interpretacion": "coeficientes de Poisson (variables estandarizadas) e importancias de LightGBM por ganancia, con todas las ventanas disponibles",
+    "errores": "proporción de homicidios fuera de los 9 circuitos, por grupo de segmentación y corte",
+    "equidad": "captura@9 por grupo de segmentación y corte",
+    "sensibilidad": "contraste con bloques de 2 y 4 ventanas; captura al priorizar el 5 % y el 20 % de los circuitos (4 y 18)",
+    "supresion": "cifras por grupo menores de 3 se ocultan; si queda una sola, se reserva también la siguiente más baja"
+  },
+  "tablero": {
+    "curva_cortes": [
+      9,
+      18,
+      36,
+      92
+    ],
+    "minimo_homicidios_por_tramo": 3,
+    "regla": "homicidios distintos del panel mensual; los empatados que cruzan un límite no cuentan; si falla un tramo en cualquier línea se une con el siguiente en las tres"
+  },
+  "huellas": {
+    "data/raw_2026-10-11/MANIFIESTO_SHA256.tsv": "9d3b04f87041775476e232ee761795a0cd7506377317bb39b0712e54105b4cce",
+    "data/external/censo2022/BDD_CPV2022_SECT_CSV.zip": "e1dd8c7cfefc388cba5765fa9e94d6865d2ae2bc81667051667d1cd0b786300f",
+    "data/external/censo2022/CapaSectores.zip": "ee8b376471de507ba5576ec995834dd0ce4c51d2cf27f09d7c75acc7cf20a16d",
+    "data/processed/censo2022_circuitos.csv": "e4e9294b7a8cfb972341bcda2df7166ff5239a195db24a59652b68825d5b1eb5",
+    "data/processed/quito_circuitos.geojson": "fee827214325eb99e16a938787f461a8d4bf304300b89fbf72bfd0930f6e3fc3",
+    "data/processed/quito_subcircuitos.geojson": "de020ce1586f73a21a163c5611ee0327e8ea26a04dd46a7a7072c063916628b1",
+    "src/modelado.py": "65bbcad2d1a94fec851b2d5f08e41c6bc335af7b0c086de184d324079b23509c",
+    "src/modelado_v2.py": "9534baf479889d2813f4c90585934b298c86e03043184861fc43f572fda1ce27",
+    "src/modelado_v3.py": "7dd56caa41b0bd10e0a6ff89e2ee3e2dc9de6bc614dba7158d8cd314bc990927",
+    "src/seleccion_v4.py": "1ecf9e70fed00bd934f5ca63eacc9e5798a4041e80e277dbbcf28b6629605ae6",
+    "src/protocolo_v4.py": "a325b94c71996f064b536cca2a9189e003b68c2094fc0c9704c1a41ee4825bd9",
+    "src/prueba_v4.py": "449e7c79919462f8fe5610582a95e017a34f8ace34c7b3ff9467affaab0aeb11"
+  }
+}

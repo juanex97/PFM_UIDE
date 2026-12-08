@@ -1,0 +1,6 @@
+# Tablero de la Tesis v4 (D7.5, privacidad): sin estadísticas de uso y solo en este computador.
+[browser]
+gatherUsageStats = false
+
+[server]
+address = "localhost"

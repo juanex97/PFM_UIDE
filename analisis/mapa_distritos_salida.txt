@@ -1,0 +1,17 @@
+ORGANIZACIÓN TERRITORIAL POLICIAL DE QUITO · apartado 1.2.1 (Tesis v4)
+Solo unidades territoriales; sin registros de hechos ni modelos.
+
+Distritos: 9; circuitos: 92; subcircuitos: 258; superficie: 4210.9 km²
+
+Código  Distrito                Circuitos  Subcircuitos  km²
+17D01   Nanegal                        4             5    836.2
+17D02   Calderón                      10            19    141.9
+17D03   La Delicia                    19            42   1086.4
+17D04   Manuela Sáenz                  8            32     55.0
+17D05   Eugenio Espejo                13            50    116.7
+17D06   Eloy Alfaro - DMQ             11            47    585.6
+17D07   Quitumbe                       6            28    100.8
+17D08   Los Chillos                   10            17    655.5
+17D09   Tumbaco                       11            18    632.9
+
+Figura: analisis\mapa_distritos\figura_distritos.png

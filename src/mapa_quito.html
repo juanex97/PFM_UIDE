@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuitos de Quito</title>
+<!-- Plantilla de src/mapa_quito.py: los datos se insertan en lugar del marcador DATOS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+:root {
+  --superficie: #fcfcfb; --panel: #ffffff; --tinta: #0b0b0b; --tinta-2: #52514e;
+  --tinta-muted: #898781; --rejilla: #e1e0d9; --acento: #2a78d6; --aviso: #fbf3df;
+  --aviso-borde: #eda100;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --superficie: #161615; --panel: #1d1d1c; --tinta: #f2f1ec; --tinta-2: #c3c2b7;
+    --tinta-muted: #8f8e88; --rejilla: #34332f; --acento: #6da7ec; --aviso: #2e2714;
+    --aviso-borde: #b07a00;
+  }
+}
+:root[data-theme="dark"] {
+  --superficie: #161615; --panel: #1d1d1c; --tinta: #f2f1ec; --tinta-2: #c3c2b7;
+  --tinta-muted: #8f8e88; --rejilla: #34332f; --acento: #6da7ec; --aviso: #2e2714;
+  --aviso-borde: #b07a00;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  display: flex; background: var(--superficie); color: var(--tinta);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+#panel {
+  width: 360px; flex: none; height: 100%; overflow-y: auto; background: var(--panel);
+  border-right: 1px solid var(--rejilla); padding: 20px 18px 28px;
+}
+#mapa { flex: 1; height: 100%; background: var(--superficie); }
+h1 { font-size: 19px; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-muted);
+     margin: 22px 0 8px; font-weight: 600; }
+.sub { color: var(--tinta-2); margin: 0 0 14px; }
+.cifras { display: flex; gap: 18px; margin: 12px 0 14px; }
+.cifras div { display: flex; flex-direction: column; }
+.cifras b { font-size: 22px; line-height: 1.1; }
+.cifras span { font-size: 12px; color: var(--tinta-2); }
+.aviso { background: var(--aviso); border-left: 3px solid var(--aviso-borde); padding: 9px 11px;
+         font-size: 12.5px; color: var(--tinta-2); border-radius: 0 6px 6px 0; }
+.leer { list-style: none; padding: 0; margin: 0; font-size: 13px; color: var(--tinta-2); }
+.leer li { display: flex; align-items: center; gap: 10px; margin: 5px 0; }
+.leer i { display: inline-block; width: 28px; flex: none; border-radius: 2px; }
+#ficha { border: 1px solid var(--rejilla); border-radius: 8px; padding: 12px 14px; min-height: 64px; }
+#ficha .vacio { color: var(--tinta-muted); font-size: 13px; }
+#ficha h3 { margin: 0 0 2px; font-size: 16px; }
+#ficha .ruta { font-size: 12.5px; color: var(--tinta-2); margin: 0 0 10px; }
+#ficha table { width: 100%; border-collapse: collapse; font-size: 13px; }
+#ficha td { padding: 3px 0; border-top: 1px solid var(--rejilla); }
+#ficha td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+#ficha .nota { font-size: 11.5px; color: var(--tinta-muted); margin: 8px 0 0; }
+input[type=search] {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--rejilla); border-radius: 6px;
+  background: var(--superficie); color: var(--tinta); font: inherit;
+}
+#arbol { margin-top: 10px; font-size: 13px; }
+#arbol details { margin: 2px 0; }
+#arbol summary { cursor: pointer; padding: 3px 2px; border-radius: 4px; list-style-position: outside; }
+#arbol summary:hover { background: var(--superficie); }
+#arbol .dist > summary { font-weight: 600; }
+#arbol .circ { margin-left: 14px; }
+#arbol small { color: var(--tinta-muted); font-weight: 400; margin-left: 4px; }
+#arbol ul { list-style: none; margin: 0 0 4px 16px; padding: 0; }
+#arbol button {
+  all: unset; cursor: pointer; display: block; width: 100%; padding: 2px 4px; border-radius: 4px;
+}
+#arbol button:hover, #arbol button:focus-visible { background: var(--superficie); outline: 1px solid var(--rejilla); }
+#arbol button.activo { background: var(--acento); color: #fff; }
+.oculto { display: none !important; }
+.fuente { font-size: 11.5px; color: var(--tinta-muted); margin-top: 22px; }
+/* etiquetas sobre el mapa */
+.et { background: none; border: none; }
+.et span {
+  display: block; transform: translate(-50%, -50%); white-space: nowrap; text-align: center;
+  color: #1b1b1a; text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 5px #fff; pointer-events: none;
+}
+.et-dist span { font-size: 13px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+.et-circ span { font-size: 11.5px; font-weight: 600; }
+.et-sub span { font-size: 10.5px; color: #3a3936; }
+.et-parr span { font-size: 11px; font-style: italic; color: #4a3aa7; }
+#mapa .et-circ, #mapa .et-sub { display: none; }
+#mapa.z13 .et-circ { display: block; }
+#mapa.z15 .et-sub { display: block; }
+#mapa.z13 .et-dist span { opacity: .55; }
+.leaflet-tooltip.tip { font: 12.5px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
+@media (max-width: 760px) {
+  body { flex-direction: column-reverse; height: auto; }
+  html, body { height: auto; }
+  #mapa { height: 62vh; flex: none; }
+  #panel { width: 100%; height: auto; border-right: none; border-top: 1px solid var(--rejilla); padding: 16px; }
+}
+</style>
+</head>
+<body>
+<aside id="panel">
+  <h1>Circuitos y subcircuitos de Quito</h1>
+  <p class="sub">Cantón Quito (Distrito Metropolitano) · Zona 9</p>
+  <div class="cifras" id="cifras"></div>
+  <p class="aviso" id="aviso"></p>
+
+  <h2>Cómo leer el mapa</h2>
+  <ul class="leer">
+    <li><i style="height:4px;background:#0b0b0b"></i>Límite de distrito</li>
+    <li><i style="height:2px;background:#52514e"></i>Límite de circuito</li>
+    <li><i style="height:10px;background:#9ec5f4;border:1px solid #fff;outline:1px solid #c3c2b7"></i>Subcircuito (línea blanca)</li>
+    <li id="leer-parr" class="oculto"><i style="height:2px;background:#4a3aa7"></i>Parroquia (INEC); actívala en el botón de capas</li>
+  </ul>
+  <p class="sub" style="font-size:12.5px;margin-top:8px">Los colores solo separan circuitos vecinos; no miden nada.
+    Los nombres de circuito aparecen al acercarse y los de subcircuito, más cerca aún.</p>
+
+  <h2>Subcircuito seleccionado</h2>
+  <div id="ficha"><p class="vacio">Pasa el cursor o haz clic sobre el mapa, o elige uno en la lista.</p></div>
+
+  <h2>Buscar</h2>
+  <input type="search" id="buscar" placeholder="Nombre o código (p. ej. Kennedy, 17D05C10)" aria-label="Buscar circuito o subcircuito">
+  <div id="arbol"></div>
+
+  <p class="fuente" id="fuente"></p>
+</aside>
+<div id="mapa" role="region" aria-label="Mapa de circuitos y subcircuitos de Quito"></div>
+
+<script>
+const D = /*DATOS*/;
+const COLORES = D.colores;
+const R = D.resumen;
+const miles = n => n.toLocaleString("es-EC");
+const sinTildes = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const MENORES = new Set(["de", "del", "la", "las", "los", "el", "y", "e"]);
+const nombre = s => String(s).toLowerCase().split(/(\s+|-)/).map((p, i) =>
+  (i > 0 && MENORES.has(p)) ? p : p.replace(/^(\(?)(\p{L})/u, (_, a, b) => a + b.toUpperCase())
+).join("").replace(/\bDmq\b/g, "DMQ");
+
+const circPorCod = Object.fromEntries(D.circuitos.features.map(f => [f.properties.codigo, f.properties]));
+const distPorCod = Object.fromEntries(D.distritos.features.map(f => [f.properties.codigo, f.properties]));
+
+// --- Panel: cifras, aviso y fuente --------------------------------------
+document.getElementById("cifras").innerHTML = [
+  [D.distritos.features.length, "distritos"],
+  [D.circuitos.features.length, "circuitos"],
+  [D.subcircuitos.features.length, "subcircuitos"],
+].map(([n, t]) => `<div><b>${miles(n)}</b><span>${t}</span></div>`).join("");
+document.getElementById("aviso").innerHTML =
+  `<b>Límites aproximados.</b> La Policía Nacional no publica la cartografía de circuitos. ` +
+  `Estos polígonos se reconstruyeron con ${miles(R.ubicaciones)} ubicaciones de hechos ` +
+  `(${R.fuentes.join(", ")}): cada zona toma el subcircuito de los hechos más cercanos. ` +
+  (R.parroquias
+    ? `El contorno del cantón y los límites entre parroquias son los oficiales (${R.parroquias}); ` +
+      `dentro de cada parroquia, la división es fiel en la ciudad e indicativa en las zonas rurales, con pocos hechos.`
+    : `En la ciudad el trazo es fiel; en las parroquias rurales, con pocos hechos, es solo indicativo.`) +
+  (R.sin_mapa.length ? ` ${R.sin_mapa.length} subcircuito(s) sin ubicación no aparecen.` : "");
+document.getElementById("fuente").textContent =
+  `Fuente: Ministerio del Interior · datosabiertos.gob.ec (copia del ${R.copia}). ` +
+  (R.parroquias ? `Parroquias: ${R.parroquias}. ` : "") +
+  `Mapa base: © Esri y colaboradores, © OpenStreetMap. Generado por src/mapa_quito.py.`;
+
+// --- Mapa -----------------------------------------------------------------
+const mapa = L.map("mapa", { zoomSnap: 0.5 }).setView([-0.2, -78.5], 10);
+const esri = (servicio, extra = "") => L.tileLayer(
+  `https://server.arcgisonline.com/ArcGIS/rest/services/${servicio}/MapServer/tile/{z}/{y}/{x}`,
+  { maxZoom: 19, maxNativeZoom: 18, attribution: `Mapa base © Esri${extra}` });
+const bases = {
+  "Calles": esri("World_Street_Map", ", HERE, Garmin, OpenStreetMap"),
+  "Gris claro": L.layerGroup([esri("Canvas/World_Light_Gray_Base", ", HERE, Garmin, OpenStreetMap"),
+                              esri("Canvas/World_Light_Gray_Reference")]),
+  "Satélite": esri("World_Imagery", ", Maxar, Earthstar Geographics"),
+  "OpenStreetMap": L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    { maxZoom: 19, attribution: "© OpenStreetMap" }),
+};
+bases["Calles"].addTo(mapa);
+
+const estiloSub = f => ({ fillColor: COLORES[f.properties.color], fillOpacity: 0.34,
+                          color: "#ffffff", weight: 1, opacity: 0.95 });
+let seleccionado = null;
+const capasSub = {};
+
+const subcircuitos = L.geoJSON(D.subcircuitos, {
+  style: estiloSub,
+  onEachFeature: (f, capa) => {
+    const p = f.properties;
+    capasSub[p.codigo] = capa;
+    capa.bindTooltip(() => `<b>${nombre(p.nombre)}</b><br>${p.codigo} · circuito ${nombre(circPorCod[p.circuito].nombre)}`,
+                     { sticky: true, className: "tip", direction: "top", offset: [0, -6] });
+    capa.on({
+      mouseover: () => { resaltar(capa); mostrarFicha(p); },
+      mouseout: () => { if (capa !== seleccionado) subcircuitos.resetStyle(capa);
+                        if (seleccionado) mostrarFicha(seleccionado.feature.properties); },
+      click: () => seleccionar(p.codigo, false),
+    });
+  },
+}).addTo(mapa);
+
+const circuitos = L.geoJSON(D.circuitos, {
+  style: { fill: false, color: "#3a3936", weight: 1.7, opacity: 0.8 }, interactive: false,
+}).addTo(mapa);
+const distritos = L.geoJSON(D.distritos, {
+  style: { fill: false, color: "#0b0b0b", weight: 3.4, opacity: 0.9 }, interactive: false,
+}).addTo(mapa);
+
+function etiquetas(fc, nivel, texto) {
+  return L.layerGroup(fc.features.map(f => {
+    const m = L.marker([f.properties.ly, f.properties.lx], {
+      interactive: false, keyboard: false,
+      icon: L.divIcon({ className: `et et-${nivel}`, iconSize: null, html: `<span>${texto(f.properties)}</span>` }),
+    });
+    m.nivel = nivel;
+    m.peso = f.properties.km2 ?? f.properties.subcircuitos;   // las unidades grandes ganan
+    return m;
+  }));
+}
+const rotulos = L.layerGroup([
+  etiquetas(D.distritos, "dist", p => nombre(p.nombre).replace(/\s*-\s*DMQ$/, "")),
+  etiquetas(D.circuitos, "circ", p => nombre(p.nombre)),
+  etiquetas(D.subcircuitos, "sub", p => nombre(p.nombre)),
+]).addTo(mapa);
+
+// Parroquias del INEC: capa opcional (los bordes rurales ya las siguen)
+const parroquias = D.parroquias ? L.layerGroup([
+  L.geoJSON(D.parroquias, { style: { fill: false, color: "#4a3aa7", weight: 1.6, opacity: 0.85 },
+                            interactive: false }),
+  etiquetas(D.parroquias, "parr", p => nombre(p.nombre)),
+]) : null;
+if (parroquias) document.getElementById("leer-parr").classList.remove("oculto");
+
+// Leaflet no evita choques entre etiquetas: se ocultan las que tapan a otra de
+// mayor prioridad. De lejos mandan los distritos; de cerca, los subcircuitos;
+// las parroquias siempre al final.
+function despejar() {
+  const z = mapa.getZoom();
+  const orden = z >= 15 ? ["sub", "circ", "dist", "parr"] : z >= 13 ? ["circ", "sub", "dist", "parr"]
+                                                                    : ["dist", "circ", "sub", "parr"];
+  const marcas = [];
+  [rotulos, parroquias].forEach(grupo => grupo?.eachLayer(g => g.eachLayer?.(m => m.nivel && marcas.push(m))));
+  marcas.sort((a, b) => orden.indexOf(a.nivel) - orden.indexOf(b.nivel) || b.peso - a.peso);
+  const puestas = [];
+  for (const m of marcas) {
+    const span = m.getElement()?.firstElementChild;
+    if (!span) continue;
+    span.style.visibility = "";
+    const r = span.getBoundingClientRect();
+    if (!r.width) continue;                                   // oculta por el nivel de zoom
+    const choca = puestas.some(p => r.left < p.right + 4 && r.right > p.left - 4 &&
+                                     r.top < p.bottom + 1 && r.bottom > p.top - 1);
+    if (choca) span.style.visibility = "hidden"; else puestas.push(r);
+  }
+}
+
+L.control.layers(bases, {
+  "Subcircuitos": subcircuitos, "Límites de circuito": circuitos,
+  "Límites de distrito": distritos, "Nombres": rotulos,
+  ...(parroquias ? { "Parroquias (INEC)": parroquias } : {}),
+}, { collapsed: true }).addTo(mapa);
+L.control.scale({ imperial: false }).addTo(mapa);
+
+const contenedor = document.getElementById("mapa");
+function claseZoom() {
+  const z = mapa.getZoom();
+  contenedor.classList.toggle("z13", z >= 13);
+  contenedor.classList.toggle("z15", z >= 15);
+}
+mapa.on("zoomend", claseZoom);
+// tras un cambio de tamaño las etiquetas se recolocan después de moveend: se
+// espera un instante para medirlas ya en su sitio
+let esperaDespeje;
+const despejarPronto = () => { clearTimeout(esperaDespeje); esperaDespeje = setTimeout(despejar, 80); };
+mapa.on("moveend zoomend resize overlayadd overlayremove", despejarPronto);
+claseZoom();
+// encuadra el cantón cada vez que cambia el tamaño del contenedor (puede abrirse
+// oculto o cambiar de diseño), hasta que el usuario mueve el mapa por su cuenta
+let tocado = false;
+["pointerdown", "wheel", "keydown"].forEach(ev => contenedor.addEventListener(ev, () => { tocado = true; }));
+new ResizeObserver(() => {
+  if (!contenedor.clientWidth || !contenedor.clientHeight) return;
+  mapa.invalidateSize();
+  if (!tocado) mapa.fitBounds(distritos.getBounds(), { padding: [12, 12] });
+  despejarPronto();
+}).observe(contenedor);
+
+// --- Selección y ficha ----------------------------------------------------
+function resaltar(capa) {
+  capa.setStyle({ fillOpacity: 0.62, color: "#0b0b0b", weight: 2.6 });
+  capa.bringToFront();
+}
+function mostrarFicha(p) {
+  const c = circPorCod[p.circuito], d = distPorCod[p.distrito];
+  const filas = [["Detenidos y aprehendidos", p.r_detenidos], ["Personas desaparecidas", p.r_desaparecidas],
+                 ["Armas ilícitas", p.r_armas], ["Homicidios", p.r_homicidios]];
+  document.getElementById("ficha").innerHTML =
+    `<h3>${nombre(p.nombre)}</h3>
+     <p class="ruta">${p.codigo}<br>Circuito ${nombre(c.nombre)} (${c.codigo}) · ${c.subcircuitos} subcircuito${c.subcircuitos === 1 ? "" : "s"}<br>
+     Distrito ${nombre(d.nombre)} (${d.codigo})
+     ${p.parroquias?.length ? `<br>Parroquia${p.parroquias.length > 1 ? "s" : ""}: ${p.parroquias.map(nombre).join(", ")}` : ""}</p>
+     <table><tbody>${filas.map(([t, n]) => `<tr><td>${t}</td><td>${miles(n)}</td></tr>`).join("")}</tbody></table>
+     <p class="nota">Registros de todos los años de cada archivo. Área aproximada: ${p.km2.toLocaleString("es-EC")} km²,
+     trazada con ${miles(p.puntos)} ubicaciones.</p>`;
+}
+function seleccionar(codigo, centrar = true) {
+  tocado = true;
+  if (seleccionado) subcircuitos.resetStyle(seleccionado);
+  seleccionado = capasSub[codigo];
+  resaltar(seleccionado);
+  mostrarFicha(seleccionado.feature.properties);
+  if (centrar) mapa.fitBounds(seleccionado.getBounds(), { maxZoom: 15, padding: [40, 40] });
+  document.querySelectorAll("#arbol button").forEach(b => b.classList.toggle("activo", b.dataset.cod === codigo));
+}
+
+// --- Lista jerárquica y búsqueda -------------------------------------------
+const arbol = document.getElementById("arbol");
+const subsPorCirc = {};
+D.subcircuitos.features.forEach(f => (subsPorCirc[f.properties.circuito] ??= []).push(f.properties));
+const circsPorDist = {};
+D.circuitos.features.forEach(f => (circsPorDist[f.properties.distrito] ??= []).push(f.properties));
+const porCodigo = (a, b) => a.codigo.localeCompare(b.codigo);
+
+arbol.innerHTML = D.distritos.features.map(f => f.properties).sort(porCodigo).map(d => {
+  const circs = (circsPorDist[d.codigo] || []).sort(porCodigo);
+  return `<details class="dist" data-texto="${sinTildes(d.nombre + " " + d.codigo)}">
+    <summary>${nombre(d.nombre)}<small>${d.codigo} · ${circs.length} circ. · ${d.subcircuitos} subc.</small></summary>
+    ${circs.map(c => {
+      const subs = (subsPorCirc[c.codigo] || []).sort(porCodigo);
+      return `<details class="circ" data-texto="${sinTildes(c.nombre + " " + c.codigo)}">
+        <summary>${nombre(c.nombre)}<small>${c.codigo.slice(5)}</small></summary>
+        <ul>${subs.map(s => `<li data-texto="${sinTildes(s.nombre + " " + s.codigo)}">
+          <button type="button" data-cod="${s.codigo}">${nombre(s.nombre)} <small>${s.codigo.slice(8)}</small></button></li>`).join("")}</ul>
+      </details>`;
+    }).join("")}
+  </details>`;
+}).join("");
+arbol.addEventListener("click", e => {
+  const b = e.target.closest("button[data-cod]");
+  if (b) seleccionar(b.dataset.cod);
+});
+
+document.getElementById("buscar").addEventListener("input", e => {
+  const q = sinTildes(e.target.value.trim());
+  arbol.querySelectorAll("details.dist").forEach(d => {
+    let algunoDist = false;
+    const coincideDist = q && d.dataset.texto.includes(q);
+    d.querySelectorAll("details.circ").forEach(c => {
+      const coincideCirc = coincideDist || (q && c.dataset.texto.includes(q));
+      let algunoCirc = false;
+      c.querySelectorAll("li").forEach(li => {
+        const ver = !q || coincideCirc || li.dataset.texto.includes(q);
+        li.classList.toggle("oculto", !ver);
+        algunoCirc ||= ver;
+      });
+      c.classList.toggle("oculto", !algunoCirc);
+      c.open = Boolean(q) && algunoCirc && !coincideDist;
+      algunoDist ||= algunoCirc;
+    });
+    d.classList.toggle("oculto", !algunoDist);
+    d.open = Boolean(q) && algunoDist;
+  });
+});
+</script>
+</body>
+</html>

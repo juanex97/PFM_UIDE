@@ -1,0 +1,4 @@
+# Se conservan los bytes exactos: el protocolo v4 y los manifiestos comprueban huellas SHA-256.
+* -text
+# Archivo de más de 100 MB (límite de GitHub): se guarda con Git LFS.
+data/raw/detenidos/mdi_detenidosyaprehendidos_pm_2019_2025.xlsx filter=lfs diff=lfs merge=lfs -text
