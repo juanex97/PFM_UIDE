@@ -4,7 +4,6 @@ Código, datos y resultados del proyecto de titulación de la Maestría en Cienc
 
 **Autores:** Haro Ushiña Kevin, Heredia Vallejo Juan Carlos y Ulcuango Sandoval Alan Jojairo.
 
-Este repositorio acompaña al documento de la tesis. El **Anexo F** de la tesis explica la reproducción paso a paso, y su **Tabla F1** indica qué script o qué parte del cuaderno produce cada tabla y cada figura. Las rutas que cita el anexo son relativas a la raíz de este repositorio.
 
 ## Contenido
 
